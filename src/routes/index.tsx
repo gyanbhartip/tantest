@@ -1,11 +1,14 @@
 import { db } from '@/db'
 import { createFileRoute } from '@tanstack/react-router'
+import { createServerFn } from '@tanstack/react-start'
+
+const serverLoader = createServerFn({ method: 'GET' }).handler(() =>
+    db.query.todos.findMany(),
+)
 
 export const Route = createFileRoute('/')({
     component: App,
-    loader: () => {
-        return db.query.todos.findMany()
-    },
+    loader: () => serverLoader(),
 })
 
 function App() {
