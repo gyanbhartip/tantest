@@ -1,23 +1,23 @@
-import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
-import { Dialog as SheetPrimitive } from '@base-ui/react/dialog'
-import { XIcon } from '@phosphor-icons/react'
-import type { ComponentProps } from 'react'
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+import { Dialog as SheetPrimitive } from '@base-ui/react/dialog';
+import { XIcon } from '@phosphor-icons/react';
+import type { ComponentProps } from 'react';
 
 function Sheet({ ...props }: SheetPrimitive.Root.Props) {
-    return <SheetPrimitive.Root data-slot="sheet" {...props} />
+    return <SheetPrimitive.Root data-slot="sheet" {...props} />;
 }
 
 function SheetTrigger({ ...props }: SheetPrimitive.Trigger.Props) {
-    return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />
+    return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />;
 }
 
 function SheetClose({ ...props }: SheetPrimitive.Close.Props) {
-    return <SheetPrimitive.Close data-slot="sheet-close" {...props} />
+    return <SheetPrimitive.Close data-slot="sheet-close" {...props} />;
 }
 
 function SheetPortal({ ...props }: SheetPrimitive.Portal.Props) {
-    return <SheetPrimitive.Portal data-slot="sheet-portal" {...props} />
+    return <SheetPrimitive.Portal data-slot="sheet-portal" {...props} />;
 }
 
 function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
@@ -30,7 +30,7 @@ function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
             )}
             {...props}
         />
-    )
+    );
 }
 
 function SheetContent({
@@ -40,8 +40,8 @@ function SheetContent({
     showCloseButton = true,
     ...props
 }: SheetPrimitive.Popup.Props & {
-    side?: 'top' | 'right' | 'bottom' | 'left'
-    showCloseButton?: boolean
+    side?: 'top' | 'right' | 'bottom' | 'left';
+    showCloseButton?: boolean;
 }) {
     return (
         <SheetPortal>
@@ -71,7 +71,7 @@ function SheetContent({
                 )}
             </SheetPrimitive.Popup>
         </SheetPortal>
-    )
+    );
 }
 
 function SheetHeader({ className, ...props }: ComponentProps<'div'>) {
@@ -81,7 +81,7 @@ function SheetHeader({ className, ...props }: ComponentProps<'div'>) {
             className={cn('gap-0.5 p-4 flex flex-col', className)}
             {...props}
         />
-    )
+    );
 }
 
 function SheetFooter({ className, ...props }: ComponentProps<'div'>) {
@@ -91,7 +91,7 @@ function SheetFooter({ className, ...props }: ComponentProps<'div'>) {
             className={cn('gap-2 p-4 mt-auto flex flex-col', className)}
             {...props}
         />
-    )
+    );
 }
 
 function SheetTitle({ className, ...props }: SheetPrimitive.Title.Props) {
@@ -101,7 +101,7 @@ function SheetTitle({ className, ...props }: SheetPrimitive.Title.Props) {
             className={cn('text-foreground text-base font-medium', className)}
             {...props}
         />
-    )
+    );
 }
 
 function SheetDescription({
@@ -114,7 +114,7 @@ function SheetDescription({
             className={cn('text-muted-foreground text-sm', className)}
             {...props}
         />
-    )
+    );
 }
 
 export {
@@ -126,4 +126,4 @@ export {
     SheetHeader,
     SheetTitle,
     SheetTrigger,
-}
+};

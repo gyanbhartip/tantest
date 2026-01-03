@@ -2,7 +2,7 @@
 
 /** @type {import('prettier').Config} */
 const config = {
-    semi: false,
+    semi: true,
     arrowParens: 'avoid',
     bracketSameLine: true,
     bracketSpacing: true,
@@ -11,6 +11,6 @@ const config = {
     trailingComma: 'all',
     tabWidth: 4,
     printWidth: 80,
-}
+};
 
-export default config
+export default config;

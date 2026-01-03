@@ -1,11 +1,11 @@
-import tailwindcss from '@tailwindcss/vite'
-import { devtools as tanStackDevTools } from '@tanstack/devtools-vite'
-import { tanstackStart } from '@tanstack/react-start/plugin/vite'
-import viteReact from '@vitejs/plugin-react'
-import { nitro } from 'nitro/vite'
-import path from 'node:path'
-import { defineConfig } from 'vite'
-import viteTsConfigPaths from 'vite-tsconfig-paths'
+import tailwindcss from '@tailwindcss/vite';
+import { devtools as tanStackDevTools } from '@tanstack/devtools-vite';
+import { tanstackStart } from '@tanstack/react-start/plugin/vite';
+import viteReact from '@vitejs/plugin-react';
+import { nitro } from 'nitro/vite';
+import path from 'node:path';
+import { defineConfig } from 'vite';
+import viteTsConfigPaths from 'vite-tsconfig-paths';
 
 const config = defineConfig({
     plugins: [
@@ -28,6 +28,6 @@ const config = defineConfig({
             '@': path.resolve(__dirname, './src'),
         },
     },
-})
+});
 
-export default config
+export default config;

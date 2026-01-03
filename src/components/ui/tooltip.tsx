@@ -1,7 +1,7 @@
-'use client'
+'use client';
 
-import { cn } from '@/lib/utils'
-import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip'
+import { cn } from '@/lib/utils';
+import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
 
 function TooltipProvider({
     delay = 0,
@@ -13,7 +13,7 @@ function TooltipProvider({
             delay={delay}
             {...props}
         />
-    )
+    );
 }
 
 function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
@@ -21,11 +21,11 @@ function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
         <TooltipProvider>
             <TooltipPrimitive.Root data-slot="tooltip" {...props} />
         </TooltipProvider>
-    )
+    );
 }
 
 function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props) {
-    return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
+    return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />;
 }
 
 function TooltipContent({
@@ -61,7 +61,7 @@ function TooltipContent({
                 </TooltipPrimitive.Popup>
             </TooltipPrimitive.Positioner>
         </TooltipPrimitive.Portal>
-    )
+    );
 }
 
-export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger }
+export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger };

@@ -1,22 +1,34 @@
-import { db } from '@/db'
-import { createFileRoute } from '@tanstack/react-router'
-import { createServerFn } from '@tanstack/react-start'
+import { Badge } from '@/components/ui/badge';
+import { db } from '@/db';
+import { createFileRoute } from '@tanstack/react-router';
+import { createServerFn } from '@tanstack/react-start';
 
 const serverLoader = createServerFn({ method: 'GET' }).handler(() =>
     db.query.todos.findMany(),
-)
+);
 
 export const Route = createFileRoute('/')({
     component: App,
     loader: () => serverLoader(),
-})
+});
 
 function App() {
-    const todos = Route.useLoaderData()
+    const todos = Route.useLoaderData();
+    const completedCount = todos.filter(todo => todo.isComplete).length;
+    const totalCount = todos.length;
+
     return (
-        <div className="min-h-screen bg-linear-to-b from-slate-900 via-slate-800 to-slate-900">
-            <h1>Hello</h1>
-            <p>{todos.length}</p>
+        <div className="min-h-screen container space-y-8">
+            <div className="flex justify-between items-center gap-4">
+                <div className="space-y-2">
+                    <h1 className="text-4xl font-bold">Todo List</h1>
+                    {totalCount > 0 ? (
+                        <Badge variant="outline">
+                            {completedCount} of {totalCount} completed
+                        </Badge>
+                    ) : null}
+                </div>
+            </div>
         </div>
-    )
+    );
 }
