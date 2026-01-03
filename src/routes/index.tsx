@@ -1,18 +1,59 @@
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import {
+    Empty,
+    EmptyContent,
+    EmptyDescription,
+    EmptyHeader,
+    EmptyMedia,
+    EmptyTitle,
+} from '@/components/ui/empty';
 import { db } from '@/db';
-import { createFileRoute } from '@tanstack/react-router';
+import { ListChecksIcon, PlusIcon } from '@phosphor-icons/react';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { createServerFn } from '@tanstack/react-start';
 
-const serverLoader = createServerFn({ method: 'GET' }).handler(() =>
-    db.query.todos.findMany(),
-);
+const TodoTable = ({
+    todos,
+}: {
+    todos: Array<{
+        id: string;
+        name: string;
+        isComplete: boolean;
+        createdAt: Date;
+    }>;
+}) => {
+    return (
+        <>
+            {todos.length > 0 ? (
+                <Empty className="border border-dashed">
+                    <EmptyHeader>
+                        <EmptyMedia variant={'icon'}>
+                            <ListChecksIcon />
+                        </EmptyMedia>
+                        <EmptyTitle>No todos</EmptyTitle>
+                        <EmptyDescription>
+                            Add a todo to get started.
+                        </EmptyDescription>
+                    </EmptyHeader>
+                    <EmptyContent>
+                        <Button variant={'secondary'}>
+                            <Link
+                                to="/todos/new"
+                                className="flex items-center gap-2">
+                                <PlusIcon /> Add Todo
+                            </Link>
+                        </Button>
+                    </EmptyContent>
+                </Empty>
+            ) : (
+                <></>
+            )}
+        </>
+    );
+};
 
-export const Route = createFileRoute('/')({
-    component: App,
-    loader: () => serverLoader(),
-});
-
-function App() {
+const App = () => {
     const todos = Route.useLoaderData();
     const completedCount = todos.filter(todo => todo.isComplete).length;
     const totalCount = todos.length;
@@ -28,7 +69,26 @@ function App() {
                         </Badge>
                     ) : null}
                 </div>
+                <div className="">
+                    <Button variant={'secondary'} size={'sm'}>
+                        <Link
+                            to="/todos/new"
+                            className="flex items-center gap-2">
+                            <PlusIcon /> Add Todo
+                        </Link>
+                    </Button>
+                </div>
             </div>
+            <TodoTable todos={todos} />
         </div>
     );
-}
+};
+
+const serverLoader = createServerFn({ method: 'GET' }).handler(() =>
+    db.query.todos.findMany(),
+);
+
+export const Route = createFileRoute('/')({
+    component: App,
+    loader: () => serverLoader(),
+});
