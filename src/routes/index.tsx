@@ -1,3 +1,4 @@
+import TestTable from '@/components/table-test/test-table';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -80,6 +81,7 @@ const App = () => {
                 </div>
             </div>
             <TodoTable todos={todos} />
+            <TestTable />
         </div>
     );
 };
